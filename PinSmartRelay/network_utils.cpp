@@ -24,6 +24,7 @@
 #include <WiFiManager.h>
 
 #include "string_utils.h"
+#include "hardware_info.h"
 
 WiFiClientSecure client;
 HTTPClient http;
@@ -106,10 +107,7 @@ void setBaseHeaders(HTTPClient& http) {
 
   http.addHeader("X-DEVICE-CONTROLLER-TYPE", DEVICE_CONTROLLER_TYPE);
 
-  uint64_t chipid = ESP.getChipId();
-  char chipIdStr[17];
-  snprintf(chipIdStr, sizeof(chipIdStr), "%08X", (uint32_t)(chipid >> 32));
-  http.addHeader("X-CHIP-ID", chipIdStr);
+  http.addHeader("X-CHIP-ID", HardwareInfo::getChipId());
 
 
   http.addHeader("X-MAC", WiFi.macAddress());
