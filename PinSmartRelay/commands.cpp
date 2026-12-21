@@ -288,8 +288,7 @@ void commands_setRememberRelayState(
 
 void commands_getSettings(
   const char* param,
-  CommandResultCallback callback
-) {
+  CommandResultCallback callback) {
 
   if (!callback) {
     return;
@@ -302,8 +301,7 @@ void commands_getSettings(
     result,
     sizeof(result),
     "{\"rememberRelayState\":%u,\"relayStates\":[",
-    deviceSettings.rememberRelayState
-  );
+    deviceSettings.rememberRelayState);
 
   if (written < 0 || written >= sizeof(result)) {
     callback(COMMAND_GET_SETTINGS, param, "Response format error");
@@ -320,8 +318,7 @@ void commands_getSettings(
       sizeof(result) - offset,
       "%s%u",
       (i == 0) ? "" : ",",
-      relay.getState(i) ? 1 : 0
-    );
+      relay.getState(i) ? 1 : 0);
 
     if (written < 0 || written >= sizeof(result) - offset) {
       callback(COMMAND_GET_SETTINGS, param, "Response too large");
@@ -335,8 +332,7 @@ void commands_getSettings(
   written = snprintf(
     result + offset,
     sizeof(result) - offset,
-    "]}"
-  );
+    "]}");
 
   if (written < 0 || written >= sizeof(result) - offset) {
     callback(COMMAND_GET_SETTINGS, param, "Response too large");
@@ -344,4 +340,74 @@ void commands_getSettings(
   }
 
   callback(COMMAND_GET_SETTINGS, param, result);
+}
+
+void commands_getRelayState(
+  const char* param,
+  CommandResultCallback callback) {
+
+  if (!callback) {
+    return;
+  }
+
+  int relayIndex = param ? atoi(param) : 0;
+
+  char result[COMMAND_RESULT_SIZE] = { 0 };
+
+  if (relayIndex < 0 || relayIndex > RELAY_CHANNELS_COUNT) {
+    callback(COMMAND_GET_RELAY_STATE, param, "Invalid relay index");
+    return;
+  }
+
+  // Open JSON
+  int written = snprintf(
+    result,
+    sizeof(result),
+    "{\"relayStates\":["
+  );
+
+  if (written < 0 || written >= sizeof(result)) {
+    callback(COMMAND_GET_RELAY_STATE, param, "Response format error");
+    return;
+  }
+
+  size_t offset = written;
+
+  uint8_t count = (relayIndex == 0)
+    ? RELAY_CHANNELS_COUNT
+    : 1;
+
+  for (uint8_t i = 0; i < count; i++) {
+
+    uint8_t index = (relayIndex == 0)
+      ? i
+      : relayIndex - 1;
+
+    written = snprintf(
+      result + offset,
+      sizeof(result) - offset,
+      "%s%u",
+      (i == 0) ? "" : ",",
+      relay.getState(index) ? 1 : 0);
+
+    if (written < 0 || written >= sizeof(result) - offset) {
+      callback(COMMAND_GET_RELAY_STATE, param, "Response too large");
+      return;
+    }
+
+    offset += written;
+  }
+
+  // Close JSON
+  written = snprintf(
+    result + offset,
+    sizeof(result) - offset,
+    "]}");
+
+  if (written < 0 || written >= sizeof(result) - offset) {
+    callback(COMMAND_GET_RELAY_STATE, param, "Response too large");
+    return;
+  }
+
+  callback(COMMAND_GET_RELAY_STATE, param, result);
 }

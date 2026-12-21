@@ -27,6 +27,7 @@
 
 #define COMMAND_RELAY_ON "RELAY_ON"
 #define COMMAND_RELAY_OFF "RELAY_OFF"
+#define COMMAND_GET_RELAY_STATE "GET_RELAY_STATE"
 
 #define COMMAND_SET_REMEMBER_RELAY_STATE "REMEMBER_RELAY_STATE"
 
@@ -44,6 +45,8 @@ void commands_setHardReset(const char* param, CommandResultCallback callback);
 void commands_setRelayOn(const char* param, CommandResultCallback callback);
 
 void commands_setRelayOff(const char* param, CommandResultCallback callback);
+
+void commands_getRelayState(const char* param, CommandResultCallback callback);
 
 void commands_setRememberRelayState(const char* param, CommandResultCallback callback);
 

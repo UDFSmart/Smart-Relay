@@ -34,13 +34,6 @@ void setup() {
 
   network_utils_SetupNetwork();
   yield();
-
-  // commands_setRelayOn(1); // We send a relay start for one second - status: connected to the access point!
-
-  // delay(1000);
-  // yield();
-
-  // commands_setRelayOff(1);
 }
 
 void loop() {

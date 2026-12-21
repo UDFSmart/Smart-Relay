@@ -38,7 +38,8 @@ static UCommand commands[] = {
   { COMMAND_RELAY_ON, commands_setRelayOn },
   { COMMAND_RELAY_OFF, commands_setRelayOff },
   { COMMAND_SET_REMEMBER_RELAY_STATE, commands_setRememberRelayState },
-  { COMMAND_GET_SETTINGS, commands_getSettings }
+  { COMMAND_GET_SETTINGS, commands_getSettings },
+  { COMMAND_GET_RELAY_STATE, commands_getRelayState }
 };
 
 unsigned long lastPoll = 0;
