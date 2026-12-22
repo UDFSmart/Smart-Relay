@@ -24,7 +24,7 @@
 #define DEVICE_CONTROLLER_TYPE "esp-01s"
 #define API_KEY "xxxxxxxxxxxxxxxxxxxxx"  // YOUR API Key, to get it write to us: support@udfsoft.com
 
-#define APP_VERSION "3"
+#define APP_VERSION "300"
 
 #define RELAY_CHANNELS_COUNT 1  // The number of modular relay channels is set here.
 
